@@ -38,7 +38,12 @@ import {
 } from "@/components/ui/dialog";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
-import { courses, getCourseByCode, ER_DIAGRAM_COURSE_CODE } from "@/lib/courseData";
+import {
+  courses,
+  getCourseByCode,
+  ER_DIAGRAM_COURSE_CODE,
+  isPdfOnlyCourse,
+} from "@/lib/courseData";
 import RichTextEditor from "@/components/RichTextEditor";
 import LogicGatesBuilder, {
   LogicGatesData,
@@ -120,6 +125,7 @@ const Index = () => {
 
   const isLogicGatesScenario = courseCode === "CSE 2109" && assignmentNo === "1";
   const isErDiagramScenario = courseCode === ER_DIAGRAM_COURSE_CODE;
+  const isPdfOnly = isPdfOnlyCourse(courseCode);
 
   // Persist to localStorage
   useEffect(() => {
@@ -331,14 +337,16 @@ const Index = () => {
               )}
               PDF
             </Button>
-            <Button size="sm" onClick={handleExportDocx} disabled={exporting !== null} className="gap-1.5">
-              {exporting === "docx" ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Download className="h-4 w-4" />
-              )}
-              DOCX
-            </Button>
+            {!isPdfOnly && (
+              <Button size="sm" onClick={handleExportDocx} disabled={exporting !== null} className="gap-1.5">
+                {exporting === "docx" ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Download className="h-4 w-4" />
+                )}
+                DOCX
+              </Button>
+            )}
           </div>
         </div>
       </header>
@@ -633,19 +641,21 @@ const Index = () => {
               )}
               {exporting === "pdf" ? "Preparing PDF…" : "Export as PDF"}
             </Button>
-            <Button
-              size="lg"
-              onClick={handleExportDocx}
-              disabled={exporting !== null}
-              className="w-full gap-2 sm:w-auto"
-            >
-              {exporting === "docx" ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
-              ) : (
-                <Download className="h-5 w-5" />
-              )}
-              {exporting === "docx" ? "Preparing DOCX…" : "Export as DOCX"}
-            </Button>
+            {!isPdfOnly && (
+              <Button
+                size="lg"
+                onClick={handleExportDocx}
+                disabled={exporting !== null}
+                className="w-full gap-2 sm:w-auto"
+              >
+                {exporting === "docx" ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : (
+                  <Download className="h-5 w-5" />
+                )}
+                {exporting === "docx" ? "Preparing DOCX…" : "Export as DOCX"}
+              </Button>
+            )}
           </CardContent>
         </Card>
       </main>

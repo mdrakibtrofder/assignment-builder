@@ -66,6 +66,13 @@ export const courses: CourseInfo[] = [
 /** Course code that unlocks the ER Diagram drawer. */
 export const ER_DIAGRAM_COURSE_CODE = "CSE 2205";
 
+/** Courses that may only be exported as PDF (DOCX download is unavailable). */
+const PDF_ONLY_COURSE_CODES = ["CSE 2206"];
+
+export function isPdfOnlyCourse(code: string): boolean {
+  return PDF_ONLY_COURSE_CODES.includes(code);
+}
+
 export function getCourseByCode(code: string): CourseInfo | undefined {
   return courses.find((c) => c.code === code);
 }
